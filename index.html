@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#142b3a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ドライブ発見隊">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>ドライブ発見隊</title>
+<style>
+:root{--navy:#142b3a;--blue:#23647b;--sky:#e9f3f6;--paper:#f7f9fa;--ink:#172b36;--muted:#637782;--line:#dce5e9;--gold:#f5c451}
+*{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif}
+button{font:inherit;cursor:pointer;touch-action:manipulation}
+.app{max-width:900px;margin:auto;min-height:100vh;padding:env(safe-area-inset-top) 14px calc(22px + env(safe-area-inset-bottom))}
+header{background:var(--navy);color:white;margin:0 -14px 14px;padding:22px 18px 18px;border-radius:0 0 24px 24px}
+.headrow{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:clamp(23px,5vw,34px);font-weight:900;letter-spacing:.02em}.sub{font-size:12px;color:#c7d9e0;margin-top:5px}
+.pill{background:#254657;border:1px solid #466474;border-radius:999px;padding:8px 12px;font-size:12px;color:#eaf5f8}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:17px}.stat{background:#203d4d;border-radius:15px;padding:12px}.stat strong{display:block;font-size:30px;line-height:1.1}.stat span{font-size:11px;color:#c7d9e0}
+.section-title{font-size:17px;font-weight:850;margin:18px 2px 10px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 1px 8px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tab{flex:0 0 auto;border:1px solid var(--line);background:white;border-radius:999px;padding:11px 15px;font-weight:750;color:var(--muted)}.tab.active{background:var(--blue);color:white;border-color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.carbtn{background:white;border:1px solid var(--line);border-radius:17px;min-height:94px;padding:13px;text-align:left;box-shadow:0 2px 5px #142b3a0a;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.carbtn:active{transform:scale(.98);background:var(--sky)}.car-top{display:flex;justify-content:space-between;align-items:center;gap:8px}.emoji{font-size:25px}.count{font-size:17px;font-weight:900;color:var(--blue);background:var(--sky);padding:5px 9px;border-radius:999px;white-space:nowrap}.car-name{font-weight:800;font-size:16px}
+.small{font-size:11px;color:var(--muted)}
+.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:15px;margin-top:16px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.action{border:0;border-radius:14px;padding:14px 12px;font-weight:850}.primary{background:var(--navy);color:white}.secondary{background:var(--sky);color:var(--blue)}.danger{background:#fff0ed;color:#a53d2e}
+.rankrow{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);gap:12px}.rankrow:last-child{border:0}.rankname{font-weight:800}.rankcount{font-weight:900;color:var(--blue);white-space:nowrap}
+.empty{color:var(--muted);text-align:center;padding:20px 8px;font-size:14px}
+.notice{background:#fff8e5;border:1px solid #f0dfaa;border-radius:14px;padding:12px;font-size:12px;line-height:1.6;margin-top:14px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:20px 8px}
+.modalback{position:fixed;inset:0;background:#071722aa;display:none;align-items:flex-end;justify-content:center;padding:12px;z-index:5}.modalback.show{display:flex}.modal{background:white;border-radius:22px 22px 18px 18px;max-width:600px;width:100%;padding:22px;max-height:85vh;overflow:auto}.modal h2{margin:0 0 8px}.modal p{color:var(--muted);font-size:13px;line-height:1.6}.modal .action{width:100%;margin-top:9px}
+@media(min-width:650px){.app{padding-left:22px;padding-right:22px}header{margin-left:-22px;margin-right:-22px;padding-left:26px;padding-right:26px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.carbtn{min-height:108px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="headrow"><div><div class="brand">🚗 ドライブ発見隊</div><div class="sub">見つけた車をタップ！今日の最多を探そう。</div></div><div class="pill" id="sessionLabel">ドライブ中</div></div>
+ <div class="stats">
+  <div class="stat"><strong id="total">0</strong><span>発見カウント合計</span></div>
+  <div class="stat"><strong id="kinds">0</strong><span>記録した項目数</span></div>
+ </div>
+</header>
+<div class="section-title">カテゴリーを選ぶ</div>
+<nav class="tabs" id="tabs"></nav>
+<div class="section-title" id="categoryTitle">国内メーカー</div>
+<div class="grid" id="items"></div>
+<div class="panel">
+ <div class="headrow"><div><strong>🏆 今日のランキング</strong><div class="small">カテゴリーをまたいだ発見数ランキング</div></div><button class="action secondary" style="padding:9px 12px" id="showAll">全ランキング</button></div>
+ <div id="topRanks"></div>
+</div>
+<div class="actions">
+ <button class="action secondary" id="undo">↩ 直前の1件を取り消す</button>
+ <button class="action primary" id="finish">🏁 ドライブ終了・結果発表</button>
+</div>
+<div class="notice">📣 安全ルール：カウント操作は必ず同乗者が担当。運転者は走行中に画面を見たり操作したりしないでね。実際のナンバーの数字や個人を特定できる情報は記録しない設計です。</div>
+<footer>記録はこのiPadのブラウザ内に保存されます。ブラウザのデータを消去すると記録も消える場合があります。</footer>
+</div>
+<div class="modalback" id="modal">
+ <div class="modal">
+  <h2 id="modalTitle">結果発表！</h2><p id="modalText"></p><div id="modalBody"></div>
+  <button class="action primary" id="newDrive">新しいドライブを始める</button>
+  <button class="action secondary" id="closeModal">閉じる</button>
+ </div>
+</div>
+<script>
+const categories=[
+{id:"jp",name:"国内メーカー",items:[["トヨタ","🚙"],["ホンダ","🚗"],["日産","🚘"],["スズキ","🚗"],["ダイハツ","🚙"],["マツダ","🚘"],["スバル","🚙"],["三菱","🚗"],["レクサス","✨"],["光岡","🚘"],["その他・不明","❔"]]},
+{id:"foreign",name:"外国メーカー",items:[["メルセデス・ベンツ","⭐"],["BMW","🚙"],["アウディ","🚘"],["フォルクスワーゲン","🚗"],["ボルボ","🚙"],["ポルシェ","🏎️"],["テスラ","⚡"],["ジープ","🚙"],["MINI","🚗"],["プジョー","🚘"],["ルノー","🚗"],["フィアット","🚙"],["シトロエン","🚘"],["ランドローバー","🚙"],["その他・不明","❔"]]},
+{id:"color",name:"車の色",items:[["白","⬜"],["黒","⬛"],["シルバー","🩶"],["グレー","🌫️"],["赤","🟥"],["青","🟦"],["水色","🩵"],["黄色","🟨"],["緑","🟩"],["茶色","🟫"],["オレンジ","🟧"],["紫","🟪"],["その他・不明","🌈"]]},
+{id:"plate",name:"ナンバーの色",items:[["白ナンバー","⬜"],["黄色ナンバー","🟨"],["緑ナンバー","🟩"],["黒ナンバー","⬛"],["その他・判別不能","❔"]]},
+{id:"type",name:"車のタイプ",items:[["軽自動車","🚗"],["コンパクトカー","🚙"],["セダン","🚘"],["ミニバン","🚐"],["SUV","🚙"],["スポーツカー","🏎️"],["オープンカー","🏎️"],["ワゴン","🚙"],["トラック","🚚"],["バス","🚌"],["その他・不明","❔"]]}
+];
+let counts=JSON.parse(localStorage.getItem("driveCounts")||"{}");
+let history=JSON.parse(localStorage.getItem("driveHistory")||"[]");
+let active="jp";
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem("driveCounts",JSON.stringify(counts));localStorage.setItem("driveHistory",JSON.stringify(history));}
+function key(cat,name){return cat+"|"+name}
+function total(){return Object.values(counts).reduce((a,b)=>a+b,0)}
+function ranking(){return categories.flatMap(c=>c.items.map(([name])=>({name,cat:c.name,count:counts[key(c.id,name)]||0}))).filter(x=>x.count>0).sort((a,b)=>b.count-a.count||a.name.localeCompare(b.name,"ja"))}
+function render(){
+ $("total").textContent=total();$("kinds").textContent=Object.values(counts).filter(v=>v>0).length;
+ $("tabs").innerHTML=categories.map(c=>`<button class="tab ${c.id===active?"active":""}" data-cat="${c.id}">${c.name}</button>`).join("");
+ $("tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{active=b.dataset.cat;render()});
+ const c=categories.find(x=>x.id===active);$("categoryTitle").textContent=c.name;
+ $("items").innerHTML=c.items.map(([name,emoji])=>`<button class="carbtn" data-name="${encodeURIComponent(name)}"><span class="car-top"><span class="emoji">${emoji}</span><span class="count">${counts[key(c.id,name)]||0} 台</span></span><span class="car-name">${name}</span><span class="small">タップして＋1</span></button>`).join("");
+ $("items").querySelectorAll("button").forEach(b=>b.onclick=()=>{const n=decodeURIComponent(b.dataset.name);counts[key(active,n)]=(counts[key(active,n)]||0)+1;history.push({cat:active,name:n});save();render()});
+ const r=ranking();$("topRanks").innerHTML=r.length?r.slice(0,5).map((x,i)=>`<div class="rankrow"><span class="rankname">${["🥇","🥈","🥉","4位","5位"][i]}　${x.name}<span class="small"> · ${x.cat}</span></span><span class="rankcount">${x.count} 台</span></div>`).join(""):'<div class="empty">まだ記録がないよ。最初の1台を見つけよう！</div>';
+}
+function showResults(all=false){
+ const r=ranking();$("modalTitle").textContent=all?"🏆 全ランキング":"🏁 ドライブ終了！";
+ $("modalText").textContent=total()?`合計 ${total()} カウント！ 今日の発見を発表するよ。`:"まだ記録がないよ。次のドライブで探してみよう！";
+ $("modalBody").innerHTML=r.length?r.map((x,i)=>`<div class="rankrow"><span class="rankname">${i+1}位　${x.name}<span class="small"> · ${x.cat}</span></span><span class="rankcount">${x.count} 台</span></div>`).join(""):'<div class="empty">記録なし</div>';
+ if(r.length){const top=r[0].count;const names=r.filter(x=>x.count===top).map(x=>x.name);$("modalText").textContent+=` 最多は「${names.join("・")}」！`;}
+ $("newDrive").style.display=all?"none":"block";$("modal").classList.add("show");
+}
+$("undo").onclick=()=>{const last=history.pop();if(!last){alert("取り消せる記録がないよ");return}const k=key(last.cat,last.name);counts[k]=Math.max(0,(counts[k]||0)-1);if(!counts[k])delete counts[k];save();render()};
+$("finish").onclick=()=>showResults(false);$("showAll").onclick=()=>showResults(true);
+$("closeModal").onclick=()=>$("modal").classList.remove("show");
+$("newDrive").onclick=()=>{counts={};history=[];save();$("modal").classList.remove("show");render()};
+render();
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
+</script>
+</body></html>
