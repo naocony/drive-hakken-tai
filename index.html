@@ -102,6 +102,7 @@ background:linear-gradient(180deg,color-mix(in srgb,var(--c) 45%,#0b0b2a),#0d0f3
 #toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 12px);transform:translateX(-50%);z-index:75;display:flex;flex-direction:column;gap:6px;pointer-events:none;align-items:center}
 .tst{background:linear-gradient(90deg,#00c97a,#38e1ff);color:#04202a;padding:9px 18px;border-radius:30px;font-weight:900;box-shadow:0 8px 24px #0008;animation:ts 2.2s forwards}
 @keyframes ts{0%{transform:translateY(-30px);opacity:0}10%{transform:none;opacity:1}85%{opacity:1}100%{opacity:0}}
+.rst{width:100%;margin-top:12px;font-size:13px;color:var(--mute);padding:11px}.rst.ask{color:#fff;background:linear-gradient(90deg,var(--orange),var(--red))}
 @media(max-width:520px){.badge{width:68px;height:76px}.badge b{font-size:28px}.pname{font-size:18px}}
 </style>
 </head>
@@ -147,6 +148,7 @@ background:linear-gradient(180deg,color-mix(in srgb,var(--c) 45%,#0b0b2a),#0d0f3
   </div>
 
   <p class="glass safe"><b>📣 安全ルール：</b>カウント操作は必ず同乗者が担当。運転者は走行中に画面を見たり操作したりしないでね。ナンバーの数字や個人が分かる情報は記録しない設計です。<br>記録はこのブラウザ内に保存されます。ブラウザのデータを消去すると記録も消える場合があります。</p>
+  <button class="btn rst" id="rst">⚠ すべてのデータをリセット</button>
 </main>
 <div id="ov"><div class="glass res" id="res"></div></div>
 
@@ -215,6 +217,10 @@ $('fin').onclick=function(){
  $('nw').onclick=function(){S.items={};S.hist=[];S.q={};S.qb=0;S.drives++;save();$('ov').classList.remove('show');render()};
  $('cl').onclick=function(){$('ov').classList.remove('show')};
 };
+var rt;$('rst').onclick=function(){var b=$('rst');
+ if(!b.classList.contains('ask')){b.classList.add('ask');b.textContent='本当にリセット？ もう一度タップで全部消えます';clearTimeout(rt);rt=setTimeout(function(){b.classList.remove('ask');b.textContent='⚠ すべてのデータをリセット'},4000);return}
+ S={items:{},hist:[],life:0,drives:0,cat:'maker',q:{},qb:0};try{localStorage.removeItem(KEY)}catch(e){}
+ b.classList.remove('ask');b.textContent='⚠ すべてのデータをリセット';render();toast('リセット完了！Lv.1から再スタート')};
 render();
 try{if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)navigator.serviceWorker.register('sw.js')}catch(e){}
 </script>

@@ -1,5 +1,5 @@
 // オフライン対応：一度開けば電波がなくても動く
-const CACHE = 'dht-v2';
+const CACHE = 'dht-v3';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
