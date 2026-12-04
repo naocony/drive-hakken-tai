@@ -1,109 +1,222 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#142b3a">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="ドライブ発見隊">
-<link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#120a3a">
 <title>ドライブ発見隊</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=Russo+One&display=swap">
 <style>
-:root{--navy:#142b3a;--blue:#23647b;--sky:#e9f3f6;--paper:#f7f9fa;--ink:#172b36;--muted:#637782;--line:#dce5e9;--gold:#f5c451}
-*{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif}
-button{font:inherit;cursor:pointer;touch-action:manipulation}
-.app{max-width:900px;margin:auto;min-height:100vh;padding:env(safe-area-inset-top) 14px calc(22px + env(safe-area-inset-bottom))}
-header{background:var(--navy);color:white;margin:0 -14px 14px;padding:22px 18px 18px;border-radius:0 0 24px 24px}
-.headrow{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:clamp(23px,5vw,34px);font-weight:900;letter-spacing:.02em}.sub{font-size:12px;color:#c7d9e0;margin-top:5px}
-.pill{background:#254657;border:1px solid #466474;border-radius:999px;padding:8px 12px;font-size:12px;color:#eaf5f8}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:17px}.stat{background:#203d4d;border-radius:15px;padding:12px}.stat strong{display:block;font-size:30px;line-height:1.1}.stat span{font-size:11px;color:#c7d9e0}
-.section-title{font-size:17px;font-weight:850;margin:18px 2px 10px}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 1px 8px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tab{flex:0 0 auto;border:1px solid var(--line);background:white;border-radius:999px;padding:11px 15px;font-weight:750;color:var(--muted)}.tab.active{background:var(--blue);color:white;border-color:var(--blue)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.carbtn{background:white;border:1px solid var(--line);border-radius:17px;min-height:94px;padding:13px;text-align:left;box-shadow:0 2px 5px #142b3a0a;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
-.carbtn:active{transform:scale(.98);background:var(--sky)}.car-top{display:flex;justify-content:space-between;align-items:center;gap:8px}.emoji{font-size:25px}.count{font-size:17px;font-weight:900;color:var(--blue);background:var(--sky);padding:5px 9px;border-radius:999px;white-space:nowrap}.car-name{font-weight:800;font-size:16px}
-.small{font-size:11px;color:var(--muted)}
-.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:15px;margin-top:16px}
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
-.action{border:0;border-radius:14px;padding:14px 12px;font-weight:850}.primary{background:var(--navy);color:white}.secondary{background:var(--sky);color:var(--blue)}.danger{background:#fff0ed;color:#a53d2e}
-.rankrow{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);gap:12px}.rankrow:last-child{border:0}.rankname{font-weight:800}.rankcount{font-weight:900;color:var(--blue);white-space:nowrap}
-.empty{color:var(--muted);text-align:center;padding:20px 8px;font-size:14px}
-.notice{background:#fff8e5;border:1px solid #f0dfaa;border-radius:14px;padding:12px;font-size:12px;line-height:1.6;margin-top:14px}
-footer{text-align:center;color:var(--muted);font-size:11px;padding:20px 8px}
-.modalback{position:fixed;inset:0;background:#071722aa;display:none;align-items:flex-end;justify-content:center;padding:12px;z-index:5}.modalback.show{display:flex}.modal{background:white;border-radius:22px 22px 18px 18px;max-width:600px;width:100%;padding:22px;max-height:85vh;overflow:auto}.modal h2{margin:0 0 8px}.modal p{color:var(--muted);font-size:13px;line-height:1.6}.modal .action{width:100%;margin-top:9px}
-@media(min-width:650px){.app{padding-left:22px;padding-right:22px}header{margin-left:-22px;margin-right:-22px;padding-left:26px;padding-right:26px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.carbtn{min-height:108px}}
+:root{color-scheme:dark;--bg1:#120a3a;--bg2:#0a1a4d;--card:#ffffff14;--stroke:#ffffff2e;--text:#fff;--mute:#a9b4e6;
+--yellow:#ffe14a;--orange:#ff8a1f;--cyan:#38e1ff;--pink:#ff4fd8;--green:#5cff9d;--red:#ff4d6d;
+--c1:#8f9bc7;--c2:#5cff9d;--c3:#38a8ff;--c4:#ff9d1f;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;color:var(--text);font-family:'Noto Sans JP','Hiragino Sans',sans-serif;font-weight:700;
+background:radial-gradient(900px 500px at 85% -10%,#7a2cff66,transparent 60%),radial-gradient(700px 500px at -10% 30%,#00b4ff40,transparent 60%),linear-gradient(160deg,var(--bg1),var(--bg2));background-attachment:fixed;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(115deg,transparent 0 60px,#ffffff06 60px 62px)}
+main{position:relative;max-width:960px;margin:0 auto;padding:14px 14px 50px}
+.en{font-family:'Russo One','Noto Sans JP',sans-serif;font-weight:400;letter-spacing:.04em}
+.logo{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:2px 0 12px}
+.logo h1{margin:0;font-size:clamp(26px,6vw,40px);font-weight:900;font-style:italic;line-height:1;background:linear-gradient(90deg,var(--yellow),var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #0006)}
+.logo span{color:var(--cyan);font-size:12px;letter-spacing:.2em}
+.glass{background:var(--card);border:1px solid var(--stroke);border-radius:18px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 10px 30px #0005}
+.player{display:flex;gap:16px;align-items:center;padding:14px 16px;position:relative;overflow:hidden}
+.player::after{content:"";position:absolute;right:-40px;top:-60px;width:220px;height:220px;background:radial-gradient(#ffe14a44,transparent 65%)}
+.badge{flex:none;width:84px;height:92px;display:grid;place-items:center;text-align:center;clip-path:polygon(50% 0,100% 22%,100% 78%,50% 100%,0 78%,0 22%);background:linear-gradient(160deg,var(--yellow),var(--orange));color:#2a1200;line-height:1}
+.badge small{display:block;font-size:11px;font-family:'Russo One';letter-spacing:.1em}
+.badge b{font-family:'Russo One';font-size:36px;font-weight:400}
+.pinfo{flex:1;min-width:0;position:relative;z-index:1}
+.rank{font-size:13px;color:var(--cyan);letter-spacing:.1em}
+.pname{font-size:22px;font-weight:900;font-style:italic}
+.xp{height:16px;margin-top:6px;border-radius:10px;background:#0006;border:1px solid var(--stroke);overflow:hidden;transform:skewX(-14deg)}
+.xp i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--yellow));box-shadow:0 0 12px var(--yellow);transition:width .45s cubic-bezier(.2,.9,.3,1.2)}
+.xpt{font-size:12px;color:var(--mute);margin-top:4px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.stat{padding:10px 6px;text-align:center}
+.stat b{display:block;font-family:'Russo One';font-weight:400;font-size:32px;line-height:1.1}
+.stat:nth-child(1) b{color:var(--cyan)}.stat:nth-child(2) b{color:var(--green)}.stat:nth-child(3) b{color:var(--yellow)}
+.stat span{font-size:12px;color:var(--mute)}
+h2{margin:0 0 10px;font-size:15px;font-weight:900;letter-spacing:.1em;display:flex;align-items:center;gap:8px}
+h2::before{content:"";width:8px;height:18px;background:linear-gradient(var(--yellow),var(--orange));transform:skewX(-14deg)}
+.quests{padding:14px;margin-bottom:12px}
+.qg{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}
+.q{position:relative;padding:9px 12px;border-radius:12px;background:#0004;border:1px solid var(--stroke)}
+.q.done{border-color:var(--green);background:#0a3a2a88}
+.q .t{font-size:13px;display:flex;justify-content:space-between;gap:6px}
+.q .t em{font-style:normal;color:var(--yellow);font-family:'Russo One';font-weight:400;font-size:12px;white-space:nowrap}
+.q .pb{height:7px;border-radius:5px;background:#0007;margin-top:6px;overflow:hidden}
+.q .pb i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--green));transition:width .3s}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}
+.tab{flex:none;font:inherit;font-weight:900;font-size:15px;color:#fff;background:#ffffff12;border:1px solid var(--stroke);padding:11px 18px;cursor:pointer;transform:skewX(-10deg);border-radius:6px}
+.tab span{display:inline-block;transform:skewX(10deg)}
+.tab.on{background:linear-gradient(90deg,var(--pink),#8a4dff);border-color:#fff;box-shadow:0 0 18px #b04dff99}
+.zone{font-size:13px;color:var(--mute);margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px}
+.card{--c:var(--c1);position:relative;font:inherit;color:#fff;text-align:center;padding:16px 8px 12px;border:0;cursor:pointer;user-select:none;touch-action:manipulation;
+background:linear-gradient(180deg,color-mix(in srgb,var(--c) 45%,#0b0b2a),#0d0f3a 70%);clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px));box-shadow:inset 0 0 0 2px var(--c);transition:transform .1s,filter .1s}
+.card:active{transform:scale(.93);filter:brightness(1.4)}
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--c);box-shadow:0 0 14px var(--c)}
+.card .ic{display:block;font-size:44px;filter:drop-shadow(0 4px 6px #0008)}
+.card .nm{display:block;font-size:15px;font-weight:900;margin-top:4px}
+.card .rt{display:block;font-size:11px;color:var(--c);filter:brightness(1.4);margin-top:2px;font-family:'Russo One';font-weight:400;letter-spacing:.08em}
+.card .ct{position:absolute;top:10px;right:20px;min-width:34px;padding:1px 9px;border-radius:20px;background:#fff;color:#120a3a;font-family:'Russo One';font-weight:400;font-size:18px}
+.card.x2{--c:var(--c3)}.card.x3{--c:var(--c4)}.card.g{--c:var(--c2)}
+.fl{position:fixed;z-index:60;pointer-events:none;font-family:'Russo One';font-size:26px;color:var(--yellow);text-shadow:0 0 10px #000,0 3px 0 #000;animation:fl .8s forwards}
+@keyframes fl{to{transform:translateY(-80px) scale(1.2);opacity:0}}
+.rank5{padding:14px;margin-top:14px}
+.rk{display:flex;align-items:center;gap:12px;padding:8px 4px;border-bottom:1px solid #ffffff1a}
+.rk:last-child{border:0}.rk .m{width:34px;font-family:'Russo One';font-size:22px;text-align:center;color:var(--yellow)}
+.rk .n{flex:1}.rk .v{font-family:'Russo One';font-size:22px;color:var(--cyan)}
+.empty{color:var(--mute);text-align:center;padding:12px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn{flex:1;min-width:160px;font:inherit;font-weight:900;font-size:16px;color:#fff;padding:15px;border-radius:12px;border:1px solid var(--stroke);cursor:pointer;background:#ffffff14;touch-action:manipulation}
+.btn.main{background:linear-gradient(90deg,var(--orange),var(--red));border-color:#fff8;box-shadow:0 6px 20px #ff4d6d66}
+.btn:active{transform:scale(.97)}
+.safe{font-size:12px;color:var(--mute);line-height:1.8;margin-top:16px;padding:12px 14px}
+.safe b{color:var(--yellow)}
+#ov{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:16px;z-index:80;overflow-y:auto;background:radial-gradient(circle,#4b1fa8cc,#05031acc)}
+#ov.show{display:flex}
+.res{max-width:500px;width:100%;margin:auto;padding:22px 18px;text-align:center;animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.6) rotate(-3deg);opacity:0}}
+.vic{font-size:clamp(34px,10vw,54px);font-style:italic;line-height:1;background:linear-gradient(90deg,var(--yellow),var(--orange),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #0007)}
+.rankbig{font-family:'Russo One';font-size:92px;line-height:1;margin:6px 0 0;color:var(--yellow);text-shadow:0 0 30px var(--orange),0 6px 0 #0008}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.row3 div{background:#0004;border:1px solid var(--stroke);border-radius:12px;padding:8px 4px}
+.row3 b{display:block;font-family:'Russo One';font-weight:400;font-size:26px;color:var(--cyan)}.row3 span{font-size:11px;color:var(--mute)}
+.res .rk{text-align:left}
+#lu{position:fixed;inset:0;z-index:70;display:none;place-items:center;pointer-events:none;background:radial-gradient(circle,#ffe14a55,transparent 60%)}
+#lu.show{display:grid;animation:lu 1.6s forwards}
+#lu div{font-size:clamp(40px,12vw,84px);font-style:italic;font-weight:900;text-align:center;line-height:1.05;color:var(--yellow);text-shadow:0 0 30px var(--orange),0 6px 0 #000}
+#lu small{display:block;font-size:.4em;color:#fff}
+@keyframes lu{0%{opacity:0;transform:scale(.4)}15%{opacity:1;transform:scale(1.1)}25%{transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:scale(1.15)}}
+#toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 12px);transform:translateX(-50%);z-index:75;display:flex;flex-direction:column;gap:6px;pointer-events:none;align-items:center}
+.tst{background:linear-gradient(90deg,#00c97a,#38e1ff);color:#04202a;padding:9px 18px;border-radius:30px;font-weight:900;box-shadow:0 8px 24px #0008;animation:ts 2.2s forwards}
+@keyframes ts{0%{transform:translateY(-30px);opacity:0}10%{transform:none;opacity:1}85%{opacity:1}100%{opacity:0}}
+@media(max-width:520px){.badge{width:68px;height:76px}.badge b{font-size:28px}.pname{font-size:18px}}
 </style>
 </head>
 <body>
-<div class="app">
-<header>
- <div class="headrow"><div><div class="brand">🚗 ドライブ発見隊</div><div class="sub">見つけた車をタップ！今日の最多を探そう。</div></div><div class="pill" id="sessionLabel">ドライブ中</div></div>
- <div class="stats">
-  <div class="stat"><strong id="total">0</strong><span>発見カウント合計</span></div>
-  <div class="stat"><strong id="kinds">0</strong><span>記録した項目数</span></div>
- </div>
-</header>
-<div class="section-title">カテゴリーを選ぶ</div>
-<nav class="tabs" id="tabs"></nav>
-<div class="section-title" id="categoryTitle">国内メーカー</div>
-<div class="grid" id="items"></div>
-<div class="panel">
- <div class="headrow"><div><strong>🏆 今日のランキング</strong><div class="small">カテゴリーをまたいだ発見数ランキング</div></div><button class="action secondary" style="padding:9px 12px" id="showAll">全ランキング</button></div>
- <div id="topRanks"></div>
-</div>
-<div class="actions">
- <button class="action secondary" id="undo">↩ 直前の1件を取り消す</button>
- <button class="action primary" id="finish">🏁 ドライブ終了・結果発表</button>
-</div>
-<div class="notice">📣 安全ルール：カウント操作は必ず同乗者が担当。運転者は走行中に画面を見たり操作したりしないでね。実際のナンバーの数字や個人を特定できる情報は記録しない設計です。</div>
-<footer>記録はこのiPadのブラウザ内に保存されます。ブラウザのデータを消去すると記録も消える場合があります。</footer>
-</div>
-<div class="modalback" id="modal">
- <div class="modal">
-  <h2 id="modalTitle">結果発表！</h2><p id="modalText"></p><div id="modalBody"></div>
-  <button class="action primary" id="newDrive">新しいドライブを始める</button>
-  <button class="action secondary" id="closeModal">閉じる</button>
- </div>
-</div>
+<div id="toast"></div>
+<div id="lu"><div><small>LEVEL UP!</small><span id="lun"></span></div></div>
+<main>
+  <div class="logo"><h1 class="en">DRIVE HAKKEN-TAI</h1><span class="en">ドライブ発見隊</span></div>
+
+  <section class="glass player">
+    <div class="badge"><div><small>LV</small><b id="lv">1</b></div></div>
+    <div class="pinfo">
+      <div class="rank en">SEASON 1</div>
+      <div class="pname" id="title">ルーキー</div>
+      <div class="xp"><i id="xb"></i></div>
+      <div class="xpt" id="xt"></div>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="glass stat"><b id="tot">0</b><span>見つけた台数</span></div>
+    <div class="glass stat"><b id="kinds">0</b><span>しゅるい</span></div>
+    <div class="glass stat"><b id="dx">0</b><span>今回のXP</span></div>
+  </div>
+
+  <section class="glass quests">
+    <h2>デイリークエスト</h2>
+    <div class="qg" id="qg"></div>
+  </section>
+
+  <div class="tabs" id="tabs"></div>
+  <p class="zone" id="zone"></p>
+  <div class="grid" id="grid"></div>
+
+  <section class="glass rank5">
+    <h2>今日のTOP5</h2>
+    <div id="rank"></div>
+  </section>
+
+  <div class="acts">
+    <button class="btn" id="undo">↩ 1つ取り消す</button>
+    <button class="btn main" id="fin">🏁 ドライブ終了・結果発表</button>
+  </div>
+
+  <p class="glass safe"><b>📣 安全ルール：</b>カウント操作は必ず同乗者が担当。運転者は走行中に画面を見たり操作したりしないでね。ナンバーの数字や個人が分かる情報は記録しない設計です。<br>記録はこのブラウザ内に保存されます。ブラウザのデータを消去すると記録も消える場合があります。</p>
+</main>
+<div id="ov"><div class="glass res" id="res"></div></div>
+
 <script>
-const categories=[
-{id:"jp",name:"国内メーカー",items:[["トヨタ","🚙"],["ホンダ","🚗"],["日産","🚘"],["スズキ","🚗"],["ダイハツ","🚙"],["マツダ","🚘"],["スバル","🚙"],["三菱","🚗"],["レクサス","✨"],["光岡","🚘"],["その他・不明","❔"]]},
-{id:"foreign",name:"外国メーカー",items:[["メルセデス・ベンツ","⭐"],["BMW","🚙"],["アウディ","🚘"],["フォルクスワーゲン","🚗"],["ボルボ","🚙"],["ポルシェ","🏎️"],["テスラ","⚡"],["ジープ","🚙"],["MINI","🚗"],["プジョー","🚘"],["ルノー","🚗"],["フィアット","🚙"],["シトロエン","🚘"],["ランドローバー","🚙"],["その他・不明","❔"]]},
-{id:"color",name:"車の色",items:[["白","⬜"],["黒","⬛"],["シルバー","🩶"],["グレー","🌫️"],["赤","🟥"],["青","🟦"],["水色","🩵"],["黄色","🟨"],["緑","🟩"],["茶色","🟫"],["オレンジ","🟧"],["紫","🟪"],["その他・不明","🌈"]]},
-{id:"plate",name:"ナンバーの色",items:[["白ナンバー","⬜"],["黄色ナンバー","🟨"],["緑ナンバー","🟩"],["黒ナンバー","⬛"],["その他・判別不能","❔"]]},
-{id:"type",name:"車のタイプ",items:[["軽自動車","🚗"],["コンパクトカー","🚙"],["セダン","🚘"],["ミニバン","🚐"],["SUV","🚙"],["スポーツカー","🏎️"],["オープンカー","🏎️"],["ワゴン","🚙"],["トラック","🚚"],["バス","🚌"],["その他・不明","❔"]]}
+var CATS=[
+ {id:'maker',name:'国内メーカー',desc:'街でよく会う国産チーム。まずはここから集めよう！',x:1,k:'g',r:'UNCOMMON',items:[['toyota','トヨタ','🚙'],['honda','ホンダ','🚗'],['nissan','日産','🚘'],['mazda','マツダ','🚗'],['subaru','スバル','🚙'],['suzuki','スズキ','🚗'],['daihatsu','ダイハツ','🚐'],['mitsubishi','三菱','🚙'],['lexus','レクサス','🚘']]},
+ {id:'foreign',name:'外国のくるま',desc:'海をこえてきた強敵たち。経験値2倍！',x:2,k:'x2',r:'RARE',items:[['benz','ベンツ','⭐'],['bmw','BMW','🏎️'],['audi','アウディ','🚘'],['vw','フォルクスワーゲン','🚗'],['volvo','ボルボ','🚙'],['tesla','テスラ','⚡'],['mini','ミニ','🚗'],['porsche','ポルシェ','🏎️']]},
+ {id:'type',name:'くるまのタイプ',desc:'形で見分けよう！',x:1,k:'',r:'COMMON',items:[['kei','軽自動車','🚗'],['van','ミニバン','🚐'],['suv','SUV','🚙'],['sedan','セダン','🚘'],['sports','スポーツカー','🏎️'],['truck','トラック','🚚'],['bus','バス','🚌'],['bike','バイク','🏍️']]},
+ {id:'rare',name:'レジェンド',desc:'出会えたら超ラッキー！経験値3倍！',x:3,k:'x3',r:'LEGENDARY',items:[['police','パトカー','🚓'],['amb','救急車','🚑'],['fire','消防車','🚒'],['taxi','タクシー','🚕'],['gomi','ゴミ収集車','🚛'],['work','工事の車','🚧'],['wbike','白バイ','🏍️'],['mixer','ミキサー車','🏗️']]}
 ];
-let counts=JSON.parse(localStorage.getItem("driveCounts")||"{}");
-let history=JSON.parse(localStorage.getItem("driveHistory")||"[]");
-let active="jp";
-const $=id=>document.getElementById(id);
-function save(){localStorage.setItem("driveCounts",JSON.stringify(counts));localStorage.setItem("driveHistory",JSON.stringify(history));}
-function key(cat,name){return cat+"|"+name}
-function total(){return Object.values(counts).reduce((a,b)=>a+b,0)}
-function ranking(){return categories.flatMap(c=>c.items.map(([name])=>({name,cat:c.name,count:counts[key(c.id,name)]||0}))).filter(x=>x.count>0).sort((a,b)=>b.count-a.count||a.name.localeCompare(b.name,"ja"))}
+var TITLES=['ルーキー','スカウト','ハンター','エース','チャンピオン','レジェンド'];
+var QUESTS=[
+ {id:'a',t:'ぜんぶで15台見つけろ',g:15,b:10,f:function(s){return s.t}},
+ {id:'b',t:'5しゅるいの車に出会え',g:5,b:10,f:function(s){return s.k}},
+ {id:'c',t:'外国のくるまを3台',g:3,b:10,f:function(s){return s.c.foreign||0}},
+ {id:'d',t:'レジェンドを1台ゲット',g:1,b:20,f:function(s){return s.c.rare||0}}
+];
+var KEY='dht-rpg-v1',S={items:{},hist:[],life:0,drives:0,cat:'maker',q:{},qb:0};
+var IDX={};CATS.forEach(function(c){c.items.forEach(function(i){IDX[i[0]]={id:i[0],n:i[1],e:i[2],x:c.x,c:c.id}})});
+try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&p.items)S=Object.assign(S,p)}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function $(i){return document.getElementById(i)}
+function lvOf(x){return Math.floor(Math.sqrt(x/6))+1}
+function need(l){return (l-1)*(l-1)*6}
+function titleOf(l){return TITLES[Math.min(TITLES.length-1,Math.floor((l-1)/2))]}
+function sums(){var t=0,k=0,x=0,c={};for(var id in S.items){var n=S.items[id];if(n>0){t+=n;k++;x+=n*IDX[id].x;c[IDX[id].c]=(c[IDX[id].c]||0)+n}}return{t:t,k:k,x:x+S.qb,c:c}}
+var ac;function beep(f,d){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();var o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;g.gain.value=.07;o.connect(g);g.connect(ac.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+(d||.15));o.stop(ac.currentTime+(d||.15)+.02)}catch(e){}}
 function render(){
- $("total").textContent=total();$("kinds").textContent=Object.values(counts).filter(v=>v>0).length;
- $("tabs").innerHTML=categories.map(c=>`<button class="tab ${c.id===active?"active":""}" data-cat="${c.id}">${c.name}</button>`).join("");
- $("tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{active=b.dataset.cat;render()});
- const c=categories.find(x=>x.id===active);$("categoryTitle").textContent=c.name;
- $("items").innerHTML=c.items.map(([name,emoji])=>`<button class="carbtn" data-name="${encodeURIComponent(name)}"><span class="car-top"><span class="emoji">${emoji}</span><span class="count">${counts[key(c.id,name)]||0} 台</span></span><span class="car-name">${name}</span><span class="small">タップして＋1</span></button>`).join("");
- $("items").querySelectorAll("button").forEach(b=>b.onclick=()=>{const n=decodeURIComponent(b.dataset.name);counts[key(active,n)]=(counts[key(active,n)]||0)+1;history.push({cat:active,name:n});save();render()});
- const r=ranking();$("topRanks").innerHTML=r.length?r.slice(0,5).map((x,i)=>`<div class="rankrow"><span class="rankname">${["🥇","🥈","🥉","4位","5位"][i]}　${x.name}<span class="small"> · ${x.cat}</span></span><span class="rankcount">${x.count} 台</span></div>`).join(""):'<div class="empty">まだ記録がないよ。最初の1台を見つけよう！</div>';
+ var s=sums(),l=lvOf(S.life),a=need(l),b=need(l+1);
+ $('lv').textContent=l;$('title').textContent=titleOf(l);
+ $('xb').style.width=Math.min(100,(S.life-a)/(b-a)*100)+'%';
+ $('xt').textContent='次のレベルまで あと '+(b-S.life)+' XP';
+ $('tot').textContent=s.t;$('kinds').textContent=s.k;$('dx').textContent=s.x;
+ $('qg').innerHTML=QUESTS.map(function(q){var v=Math.min(q.g,q.f(s)),d=!!S.q[q.id];return '<div class="q'+(d?' done':'')+'"><div class="t"><span>'+(d?'✅ ':'')+q.t+'</span><em>+'+q.b+'XP</em></div><div class="pb"><i style="width:'+v/q.g*100+'%"></i></div></div>'}).join('');
+ $('tabs').innerHTML=CATS.map(function(c){return '<button class="tab'+(c.id===S.cat?' on':'')+'" data-c="'+c.id+'"><span>'+c.name+'</span></button>'}).join('');
+ var c=CATS.filter(function(c){return c.id===S.cat})[0]||CATS[0];
+ $('zone').textContent=c.desc;
+ $('grid').innerHTML=c.items.map(function(i){var n=S.items[i[0]]||0;return '<button class="card '+c.k+'" data-i="'+i[0]+'"><span class="ic">'+i[2]+'</span><span class="nm">'+i[1]+'</span><span class="rt">'+c.r+' ・ +'+c.x+'XP</span>'+(n?'<span class="ct">'+n+'</span>':'')+'</button>'}).join('');
+ var r=Object.keys(S.items).filter(function(k){return S.items[k]>0}).sort(function(a,b){return S.items[b]-S.items[a]}).slice(0,5);
+ $('rank').innerHTML=r.length?r.map(function(k,i){return '<div class="rk"><span class="m">'+(i+1)+'</span><span class="n">'+IDX[k].e+' '+IDX[k].n+'</span><span class="v">'+S.items[k]+'</span></div>'}).join(''):'<div class="empty">まだ誰にも出会っていない。ドライブ出発！</div>';
 }
-function showResults(all=false){
- const r=ranking();$("modalTitle").textContent=all?"🏆 全ランキング":"🏁 ドライブ終了！";
- $("modalText").textContent=total()?`合計 ${total()} カウント！ 今日の発見を発表するよ。`:"まだ記録がないよ。次のドライブで探してみよう！";
- $("modalBody").innerHTML=r.length?r.map((x,i)=>`<div class="rankrow"><span class="rankname">${i+1}位　${x.name}<span class="small"> · ${x.cat}</span></span><span class="rankcount">${x.count} 台</span></div>`).join(""):'<div class="empty">記録なし</div>';
- if(r.length){const top=r[0].count;const names=r.filter(x=>x.count===top).map(x=>x.name);$("modalText").textContent+=` 最多は「${names.join("・")}」！`;}
- $("newDrive").style.display=all?"none":"block";$("modal").classList.add("show");
-}
-$("undo").onclick=()=>{const last=history.pop();if(!last){alert("取り消せる記録がないよ");return}const k=key(last.cat,last.name);counts[k]=Math.max(0,(counts[k]||0)-1);if(!counts[k])delete counts[k];save();render()};
-$("finish").onclick=()=>showResults(false);$("showAll").onclick=()=>showResults(true);
-$("closeModal").onclick=()=>$("modal").classList.remove("show");
-$("newDrive").onclick=()=>{counts={};history=[];save();$("modal").classList.remove("show");render()};
+function fl(el,t){var r=el.getBoundingClientRect(),d=document.createElement('div');d.className='fl';d.textContent=t;d.style.left=(r.left+r.width/2-30)+'px';d.style.top=r.top+'px';document.body.appendChild(d);setTimeout(function(){d.remove()},800)}
+function toast(t){var d=document.createElement('div');d.className='tst';d.textContent=t;$('toast').appendChild(d);setTimeout(function(){d.remove()},2300)}
+function addXp(x){var o=lvOf(S.life);S.life+=x;var n=lvOf(S.life);if(n>o){$('lun').textContent='Lv.'+n+'  '+titleOf(n);var e=$('lu');e.classList.remove('show');void e.offsetWidth;e.classList.add('show');setTimeout(function(){e.classList.remove('show')},1700);beep(1040,.3)}}
+function checkQuests(){var s=sums();QUESTS.forEach(function(q){if(!S.q[q.id]&&q.f(s)>=q.g){S.q[q.id]=1;S.qb+=q.b;addXp(q.b);toast('クエスト達成！ '+q.t+'  +'+q.b+'XP');beep(784,.25)}})}
+$('tabs').onclick=function(e){var t=e.target.closest('.tab');if(t){S.cat=t.dataset.c;save();render()}};
+$('grid').onclick=function(e){
+ var m=e.target.closest('.card');if(!m)return;var id=m.dataset.i,x=IDX[id].x;
+ S.items[id]=(S.items[id]||0)+1;S.hist.push(id);
+ fl(m,'+'+x+' XP');beep(x>1?(x>2?988:740):520);
+ addXp(x);checkQuests();save();render();
+};
+$('undo').onclick=function(){var id=S.hist.pop();if(!id)return;S.items[id]=Math.max(0,(S.items[id]||0)-1);S.life=Math.max(0,S.life-IDX[id].x);save();render()};
+$('fin').onclick=function(){
+ var s=sums();if(!s.t){toast('まだ誰とも出会っていないよ！');return}
+ var r=Object.keys(S.items).filter(function(k){return S.items[k]>0}).sort(function(a,b){return S.items[b]-S.items[a]}).slice(0,3);
+ var rare=Object.keys(S.items).filter(function(k){return S.items[k]>0&&IDX[k].x===3}).map(function(k){return IDX[k].e+IDX[k].n}).join('　');
+ var l=lvOf(S.life),rk=s.x>=70?'S':s.x>=40?'A':s.x>=20?'B':s.x>=8?'C':'D',qd=Object.keys(S.q).length;
+ $('res').innerHTML='<div class="vic en">MISSION COMPLETE!</div><div class="rankbig">'+rk+'</div><div style="color:var(--mute);font-size:12px">ドライブランク</div>'+
+ '<div class="row3"><div><b>'+s.t+'</b><span>台</span></div><div><b>'+s.x+'</b><span>獲得XP</span></div><div><b>'+qd+'/4</b><span>クエスト</span></div></div>'+
+ '<h2 style="justify-content:center">MVPくるま</h2>'+r.map(function(k,i){return '<div class="rk"><span class="m">'+(i+1)+'</span><span class="n">'+IDX[k].e+' '+IDX[k].n+'</span><span class="v">'+S.items[k]+'</span></div>'}).join('')+
+ (rare?'<p style="margin:10px 0 0">✨ レジェンド遭遇：'+rare+'</p>':'')+
+ '<p style="margin:12px 0 0;color:var(--mute)">いまの称号：<b style="color:var(--yellow)">'+titleOf(l)+'</b>（Lv.'+l+'）</p>'+
+ '<div class="acts"><button class="btn main" id="nw">次のドライブへ</button><button class="btn" id="cl">閉じる</button></div>';
+ $('ov').classList.add('show');beep(660,.2);setTimeout(function(){beep(880,.2)},160);setTimeout(function(){beep(1175,.35)},330);
+ $('nw').onclick=function(){S.items={};S.hist=[];S.q={};S.qb=0;S.drives++;save();$('ov').classList.remove('show');render()};
+ $('cl').onclick=function(){$('ov').classList.remove('show')};
+};
 render();
-if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
+try{if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)navigator.serviceWorker.register('sw.js')}catch(e){}
 </script>
-</body></html>
+</body>
+</html>
